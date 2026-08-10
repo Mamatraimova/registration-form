@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Регистрация пользователей</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h2>Новая запись</h2>
+        <p>Заполните все поля для добавления</p>
+      </div>
+
+      <form action="#">
+        <div class="cont">
+          <div class="cont">
+            <label for="name">Имя</label>
+            <input type="text" id="name" placeholder="Name" required />
+          </div>
+
+          <div class="cont">
+            <label for="username">Фамилия</label>
+            <input type="text" id="username" placeholder="Username" required />
+          </div>
+
+          <div class="cont">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Text@gmail.com"
+              required
+            />
+            <span class="hint">Должен содержать @ и точку</span>
+          </div>
+
+          <div class="cont">
+            <label for="password">Пароль</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Минимум 8 символов"
+              required
+            />
+            <span class="hint">Нужны буква, цифра и спецсимвол (!@#$...)</span>
+          </div>
+          <div class="cont">
+            <label for="country">Страна</label>
+            <select id="country" required>
+              <option value="RU">Россия</option>
+              <option value="KG">Кыргызстан</option>
+              <option value="KZ">Казахстан</option>
+            </select>
+          </div>
+
+          <div class="cont">
+            <label for="city">Город</label>
+            <select id="city" required></select>
+          </div>
+
+          <div class="cont">
+            <label for="phone">Номер телефона</label>
+            <div class="phone-input-wrapper">
+              <input type="text"id="phone-code"class="phone-code"value="+7" readonly/>
+              <input type="tel" id="phone" placeholder="9001234567"  pattern= "[0-9]{9}" required />
+            </div>
+          </div>
+
+          <div class="cont">
+            <label for="job">Профессия</label>
+            <select id="job" required>
+              <option value="" disabled selected>Выберите профессию</option>
+              <option value="developer">Разработчик</option>
+              <option value="designer">Дизайнер</option>
+              <option value="manager">Менеджер</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Добавить запись</button>
+      </form>
+    </div>
+
+    <div class="container">
+      <h3>Список пользователей</h3>
+      <div class="table-wrapper">
+        <table id="users-table">
+          <thead>
+            <tr class="cont">
+              <th>Имя</th>
+              <th>Фамилия</th>
+              <th>Email</th>
+              <th>Страна</th>
+              <th>Город</th>
+              <th>Телефон</th>
+              <th>Профессия</th>
+              <th>Действие</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
